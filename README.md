@@ -1,4 +1,6 @@
 Gerenciador de Agendamentos para Barbearia
+https://github.com/nZakk/gerenciador-agendamentos/actions/workflows/ci.yml/badge.svg
+
 API REST para gerenciar agendamentos de uma barbearia, desenvolvida com Java e Spring Boot. A aplicação permite criar e cancelar agendamentos, listar os agendamentos existentes e consultar os horários disponíveis.
 
 Este projeto foi desenvolvido para fins de estudo, com foco em entender o ciclo completo de desenvolvimento de software: da implementação e dos testes automatizados até a conteinerização com Docker e o deploy em produção.
