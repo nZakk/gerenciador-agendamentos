@@ -1,75 +1,60 @@
-# Barber Shop Appointment Manager
+Gerenciador de Agendamentos para Barbearia
+API REST para gerenciar agendamentos de uma barbearia, desenvolvida com Java e Spring Boot. A aplicação permite criar e cancelar agendamentos, listar os agendamentos existentes e consultar os horários disponíveis.
 
-REST API for managing barber shop appointments, developed with Java and Spring Boot. The application allows users to create and cancel appointments, list existing appointments, and check available time slots.
+Este projeto foi desenvolvido para fins de estudo, com foco em entender o ciclo completo de desenvolvimento de software: da implementação e dos testes automatizados até a conteinerização com Docker e o deploy em produção.
 
-This project was developed for educational purposes, with a focus on understanding the complete software development lifecycle — from implementation and automated testing to Docker containerization and production deployment.
+Arquitetura
+A aplicação segue uma arquitetura cliente-servidor simples, separando front-end, back-end e banco de dados em componentes independentes.
 
-## Architecture
-
-The application follows a simple client-server architecture, separating the front-end, back-end, and database into independent components.
-
-```text
-User Browser
+Navegador do usuário
      |
      v
-React + Vite Front-end
+Front-end React + Vite
 (Render Static Site)
      |
-     | HTTPS / REST API
+     | HTTPS / API REST
      v
-Java + Spring Boot Back-end
+Back-end Java + Spring Boot
 (Render Web Service)
      |
      | Spring Data JPA / JDBC
      v
-PostgreSQL Database
+Banco de dados PostgreSQL
 (Render PostgreSQL)
-```
+O front-end se comunica com o back-end por requisições HTTP usando Axios. A API Spring Boot é responsável por tratar as requisições, aplicar as regras de negócio e acessar o banco de dados por meio do Spring Data JPA.
 
-The front-end communicates with the back-end through HTTP requests using Axios. The Spring Boot API is responsible for handling requests, applying business rules, and accessing the database through Spring Data JPA.
+Em produção, o back-end roda dentro de um container Docker e se conecta ao PostgreSQL usando variáveis de ambiente para as credenciais e a configuração do banco.
 
-In production, the back-end runs inside a Docker container and connects to PostgreSQL using environment variables for database credentials and configuration.
-
-## Tech Stack
-
-### Back-end
-
-* **Java 21**
-* **Spring Boot**
-* **Spring Web** — REST API development
-* **Spring Data JPA** — database persistence
-* **Hibernate** — ORM implementation
-* **PostgreSQL JDBC Driver** — communication between Java and PostgreSQL
-* **SLF4J** — application logging
-* **Spring Boot Actuator** — basic application health monitoring
-
-### Front-end
-
-* **React**
-* **Vite**
-* **Axios**
-* **JavaScript**
-* **HTML5**
-* **CSS**
-
-### Database
-
-* **PostgreSQL** — production database
-* **H2 Database** — in-memory database used during tests
-
-### Testing
-
-* **JUnit**
-* **Mockito**
-* **Spring Boot Test**
-* **H2 in-memory database**
-
-### Build and Deployment
-
-* **Maven** — dependency management, compilation, testing, and JAR packaging
-* **Docker** — application containerization
-* **Git** — local version control
-* **GitHub** — remote source-code repository
-* **Render Web Service** — Spring Boot deployment
-* **Render Static Site** — React deployment
-* **Render PostgreSQL** — production database hosting
+Tecnologias
+Back-end
+Java 21
+Spring Boot
+Spring Web: desenvolvimento da API REST
+Spring Data JPA: persistência de dados
+Hibernate: implementação do ORM
+Driver JDBC do PostgreSQL: comunicação entre Java e PostgreSQL
+SLF4J: logs da aplicação
+Spring Boot Actuator: monitoramento básico da saúde da aplicação
+Front-end
+React
+Vite
+Axios
+JavaScript
+HTML5
+CSS
+Banco de dados
+PostgreSQL: banco de dados de produção
+H2 Database: banco em memória usado nos testes
+Testes
+JUnit
+Mockito
+Spring Boot Test
+Banco em memória H2
+Build e deploy
+Maven: gerenciamento de dependências, compilação, testes e empacotamento do JAR
+Docker: conteinerização da aplicação
+Git: controle de versão local
+GitHub: repositório remoto do código-fonte
+Render Web Service: deploy do Spring Boot
+Render Static Site: deploy do React
+Render PostgreSQL: hospedagem do banco de produção
